@@ -2599,9 +2599,13 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { scro
   background: #07110d;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .8s ease, transform .2s ease;
+  transition: opacity .8s ease, transform .28s cubic-bezier(.22, .61, .36, 1);
 }
-.hero-media-carousel.is-dragging .hero-media-slide { transition: opacity .8s ease; }
+.hero-media-carousel.is-interacting .hero-media-slide {
+  will-change: transform;
+  transition: opacity .18s ease, transform .28s cubic-bezier(.22, .61, .36, 1);
+}
+.hero-media-carousel.is-dragging .hero-media-slide { transition: none; }
 .hero-media-slide.is-active {
   z-index: 1;
   opacity: 1;

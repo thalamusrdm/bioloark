@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 
-const SLIDE_DURATION = 7000;
+const SLIDE_DURATION = 5000;
+const SWIPE_SETTLE_DURATION = 280;
 
 type HeroSlide = {
   type: 'image' | 'video';
@@ -67,9 +68,15 @@ export function HeroMediaCarousel() {
   const [pointerPause, setPointerPause] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [settling, setSettling] = useState(false);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
-  const pointerStart = useRef<{ id: number; x: number; y: number } | null>(null);
+  const pointerStart = useRef<{ id: number; x: number; y: number; time: number } | null>(null);
+  const settleTimer = useRef<number | null>(null);
   const paused = hoverPause || pointerPause;
+
+  useEffect(() => () => {
+    if (settleTimer.current) window.clearTimeout(settleTimer.current);
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -96,7 +103,8 @@ export function HeroMediaCarousel() {
 
   const startPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest('.hero-media-controls')) return;
-    pointerStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    if (settling) return;
+    pointerStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
     setPointerPause(true);
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
@@ -118,24 +126,53 @@ export function HeroMediaCarousel() {
   const finishPointer = (event: ReactPointerEvent<HTMLDivElement>, cancelled = false) => {
     const start = pointerStart.current;
     pointerStart.current = null;
-    setPointerPause(false);
-    setDragging(false);
-    setDragOffset(0);
 
     if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
-    if (!start || start.id !== event.pointerId || cancelled) return;
+    if (!start || start.id !== event.pointerId) {
+      setPointerPause(false);
+      return;
+    }
 
     const deltaX = event.clientX - start.x;
     const deltaY = event.clientY - start.y;
-    if (Math.abs(deltaX) < 42 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-    goTo(active + (deltaX < 0 ? 1 : -1));
+    const elapsed = Math.max(performance.now() - start.time, 1);
+    const velocity = Math.abs(deltaX) / elapsed;
+    const width = event.currentTarget.clientWidth;
+    const shouldChange = !cancelled
+      && Math.abs(deltaX) > Math.abs(deltaY)
+      && (Math.abs(deltaX) >= Math.min(64, width * .16) || velocity > .42);
+
+    setDragging(false);
+    if (!shouldChange) {
+      setDragOffset(0);
+      setPointerPause(false);
+      return;
+    }
+
+    const direction = deltaX < 0 ? 1 : -1;
+    setSettling(true);
+    setDragOffset(direction > 0 ? -width : width);
+    settleTimer.current = window.setTimeout(() => {
+      setActive((current) => (current + direction + slides.length) % slides.length);
+      setDragOffset(0);
+      setSettling(false);
+      setPointerPause(false);
+      settleTimer.current = null;
+    }, SWIPE_SETTLE_DURATION);
+  };
+
+  const relativePosition = (index: number) => {
+    let relative = index - active;
+    if (relative > slides.length / 2) relative -= slides.length;
+    if (relative < -slides.length / 2) relative += slides.length;
+    return relative;
   };
 
   return (
     <div
-      className={`hero-image hero-media-carousel${dragging ? ' is-dragging' : ''}`}
+      className={`hero-image hero-media-carousel${dragging ? ' is-dragging' : ''}${dragging || settling ? ' is-interacting' : ''}`}
       onMouseEnter={() => setHoverPause(true)}
       onMouseLeave={() => setHoverPause(false)}
       onFocusCapture={() => setHoverPause(true)}
@@ -152,12 +189,20 @@ export function HeroMediaCarousel() {
       <div className="hero-media-stage">
         {slides.map((slide, index) => {
           const backdrop = slide.poster || slide.src;
+          const relative = relativePosition(index);
+          const interactiveStyle = (dragging || settling) && Math.abs(relative) <= 1
+            ? {
+                opacity: 1,
+                zIndex: relative === 0 ? 3 : 2,
+                transform: `translate3d(calc(${relative * 100}% + ${dragOffset}px), 0, 0)`,
+              }
+            : undefined;
           return (
             <figure
               className={`hero-media-slide is-${slide.fit || 'cover'}${index === active ? ' is-active' : ''}`}
               aria-hidden={index !== active}
               key={slide.src}
-              style={index === active ? { transform: `translate3d(${dragOffset}px, 0, 0)` } : undefined}
+              style={interactiveStyle}
             >
               {slide.fit === 'contain' && <span className="hero-media-backdrop" style={{ backgroundImage: `url(${backdrop})` }} aria-hidden="true" />}
               {slide.type === 'image' ? (
