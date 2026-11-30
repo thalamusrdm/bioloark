@@ -45,10 +45,9 @@ export function DeliveryEligibilityChecker() {
 
   const eligible = Boolean(result?.withinRadius && meetsMinimum);
   return (
-    <section className="delivery-check-card">
+    <section id="free-delivery" className="shipping-options" aria-labelledby="free-delivery-title">
       <div className="delivery-check-intro">
-        <p className="eyebrow dark">FREE LOCAL DELIVERY</p>
-        <h1>בדיקת זכאות למשלוח חינם</h1>
+        <h2 id="free-delivery-title">בדיקת זכאות למשלוח חינם</h2>
         <p>המשלוח החינמי זמין כאשר הכתובת נמצאת ברדיוס של עד 10 ק״מ ממאפו 13, תל אביב, וסכום הקנייה גבוה מ־₪400.</p>
       </div>
 
@@ -70,7 +69,7 @@ export function DeliveryEligibilityChecker() {
       <div className="delivery-check-result" aria-live="polite">
         {error && <p className="delivery-check-error">{error}</p>}
         {result && <>
-          <h2>{eligible ? 'נראה שיש זכאות למשלוח חינם' : 'עדיין אין זכאות למשלוח חינם'}</h2>
+          <h3>{eligible ? 'נראה שיש זכאות למשלוח חינם' : 'עדיין אין זכאות למשלוח חינם'}</h3>
           <ul>
             <li className={result.withinRadius ? 'is-valid' : 'is-invalid'}>כתובת בטווח 10 ק״מ: {result.withinRadius ? 'כן' : 'לא'} <small>({result.distanceKm.toFixed(1)} ק״מ ממאפו 13)</small></li>
             <li className={meetsMinimum ? 'is-valid' : 'is-invalid'}>סכום קנייה מעל ₪400: {meetsMinimum ? 'כן' : 'לא'}</li>

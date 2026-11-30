@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 
 const announcements = [
+  { text: '', link: '/delivery-check', action: 'משלוחים עד הבית לכל הארץ' },
   { text: 'מתנה בכל קנייה 🎁' },
   { text: 'משלוחים חינם במרכז בקנייה מעל ₪400' },
-  { text: 'משלוחים מוזלים לכל הארץ' },
-  { text: '', link: '/delivery-check', action: 'בדוק זכאות למשלוח חינם' },
+  { text: '', link: '/delivery-check#free-delivery', action: 'בדוק זכאות למשלוח חינם' },
 ];
 
 export function AnnouncementBar() {
@@ -26,7 +26,7 @@ export function AnnouncementBar() {
         {announcement.action && announcement.link && <a href={announcement.link}>{announcement.action} ←</a>}
       </div>
       <div className="announcement-dots" aria-hidden="true">
-        {announcements.map((item, index) => <i className={index === active ? 'is-active' : ''} key={item.text} />)}
+        {announcements.map((item, index) => <i className={index === active ? 'is-active' : ''} key={item.link ?? item.text} />)}
       </div>
     </aside>
   );

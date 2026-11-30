@@ -8,7 +8,7 @@ import styles from './category.module.css';
 const readyTerrariums = {
   handle: 'טרריומים-מעוצבים',
   title: 'טרריומים מעוצבים לקנייה',
-  description: 'טרריומים מוכנים עם צמחים חיים, מעיצובי יער עם מוס ועד טרריומים עם צמחים טורפים. בדגמים נבחרים תאורה כלולה. ניתן לאסוף מהסטודיו בתל אביב.',
+  description: 'טרריומים מעוצבים עם צמחים חיים במשלוח עד הבית או באיסוף בתל אביב. בחרו בין עיצובי יער עם מוס, טרריומים עם צמחים טורפים ודגמים עם תאורה.',
 };
 
 const glassTerrariums = {
@@ -20,13 +20,13 @@ const glassTerrariums = {
 const terrariumPlants = {
   handle: 'rare-plants',
   title: 'צמחים לטרריום',
-  description: 'צמחים לטרריום לקנייה ב־Bioloark. בחרו מוס חי וספגנום, פיקוס זוחל, שרכים, ביגוניות וסחלבי תכשיט. יש גם מבחר צמחים טורפים לגידול בתנאים המתאימים להם.',
+  description: 'צמחים לטרריום במשלוח לכל הארץ או באיסוף בתל אביב. בחרו מוס חי וספגנום, פיקוס זוחל, שרכים, ביגוניות, סחלבי תכשיט וצמחים טורפים.',
 };
 
 const terrariumMoss = {
   handle: 'מוס',
   title: 'מוס חי לטרריום וספגנום',
-  description: 'מוס וטחב חי לטרריום ב־Bioloark, כולל כרית מוס חיה וספגנום חי. בדקו בתיאור כל מוצר אם הוא נמכר חי או מיובש ולמה הוא מתאים.',
+  description: 'מוס וטחב חי לטרריום במשלוח לכל הארץ או באיסוף בתל אביב, כולל כריות מוס וספגנום חי. בדקו בתיאור המוצר אם הוא חי או מיובש ולמה הוא מתאים.',
 };
 
 const terrariumSubstrates = {
@@ -131,6 +131,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ handl
       <section className="collection-body">
         {filters.length > 0 && <CategoryFilter filters={filters} currentHandle={decodeURIComponent(handle)} />}
         <div className="breadcrumbs"><a href="/">בית</a><span>/</span><span>{title}</span></div>
+        <p className="shopping-delivery">כל מוצר שבמלאי זמין למשלוח לכל הארץ או לאיסוף בתל אביב. <a href="/delivery-check">פרטי משלוחים ואיסוף</a></p>
         <CollectionBrowser products={products} />
         {copy === terrariumSubstrates && (
           <section className={styles.buyingGuide} aria-labelledby="substrate-buying-guide">
@@ -170,7 +171,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ handl
             <ul>
               <li><strong>צמחייה.</strong> בחרו <a href="/category/טרריום-נוף">טרריום נוף</a> אם אתם אוהבים מראה של יער קטן. אם מעניינים אתכם צמחים כמו דיונאה וכדנית, ראו את דגמי <a href="/category/טרריום-טורפים">טרריום הטורפים</a> ואת הוראות הטיפול שלהם.</li>
               <li><strong>תאורה.</strong> בעמוד הדגם בדקו אם תאורה כלולה ואיפה היא מותקנת. אם אתם מתכננים להניח את הכלי בפינה עם מעט אור טבעי, בחרו דגם עם תאורת גידול מתאימה.</li>
-              <li><strong>מידות ואיסוף.</strong> מדדו את רוחב המדף ואת הגובה הפנוי לפתיחת המכסה. בדקו את מפרט הדגם או פנו אלינו לבירור מידות ואפשרויות מסירה. ניתן לאסוף מהסטודיו בתל אביב.</li>
+              <li><strong>מידות.</strong> מדדו את רוחב המדף ואת הגובה הפנוי לפתיחת המכסה. בדקו את מפרט הדגם או פנו אלינו לבירור מידות.</li>
             </ul>
             {products.some((product) => product.handle === 'טרריום-צמחייה-בצורת-טיפה-מעוצב-עם-תאורה') && (
               <p>אם אתם מחפשים טרריום עם מנורה כלולה, ראו את <a href="/product-page/טרריום-צמחייה-בצורת-טיפה-מעוצב-עם-תאורה">דגם הטיפה עם תאורה</a>.</p>
