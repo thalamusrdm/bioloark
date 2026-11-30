@@ -1,0 +1,65 @@
+.paludariumBuild {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 6vw, 4.5rem);
+  line-height: 1.8;
+}
+
+.paludariumBuild h2 {
+  margin-block: 0 1rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.paludariumBuild a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.paludariumBuild video {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 1rem;
+  background: #10271f;
+}
+
+@media (max-width: 720px) {
+  .paludariumBuild {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.projectHero {
+  min-height: 0;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(2rem, 5vw, 4rem) 0;
+}
+
+.heroImage {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.projectHero h1 {
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  line-height: 1.03;
+}
+
+.buildVideo {
+  margin: 0;
+}
+
+.buildVideo figcaption {
+  margin-block-start: 0.65rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
