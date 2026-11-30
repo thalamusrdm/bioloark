@@ -29,11 +29,18 @@ const terrariumMoss = {
   description: 'מוס וטחב חי לטרריום ב־Bioloark, כולל כרית מוס חיה וספגנום חי. בדקו בתיאור כל מוצר אם הוא נמכר חי או מיובש ולמה הוא מתאים.',
 };
 
+const terrariumSubstrates = {
+  handle: 'מצע-אדמה-ופחם',
+  title: 'מצע לטרריום ולפלודריום',
+  description: 'מצעים לקנייה ב־Bioloark, מתערובת מוכנה לטרריום ורכיבים כמו כבול ופרלייט, ועד DOOA Jungle Soil ו־Jungle Base לשתילה בפלודריום.',
+};
+
 const categoryCopy = new Map([
   [readyTerrariums.handle, readyTerrariums],
   [glassTerrariums.handle, glassTerrariums],
   [terrariumPlants.handle, terrariumPlants],
   [terrariumMoss.handle, terrariumMoss],
+  [terrariumSubstrates.handle, terrariumSubstrates],
 ]);
 
 const plantCategoryImages = new Map([
@@ -125,6 +132,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ handl
         {filters.length > 0 && <CategoryFilter filters={filters} currentHandle={decodeURIComponent(handle)} />}
         <div className="breadcrumbs"><a href="/">בית</a><span>/</span><span>{title}</span></div>
         <CollectionBrowser products={products} />
+        {copy === terrariumSubstrates && (
+          <section className={styles.buyingGuide} aria-labelledby="substrate-buying-guide">
+            <h2 id="substrate-buying-guide">איזה מצע מתאים לכלי שלכם?</h2>
+            <h3>לטרריום צמחייה</h3>
+            <p>אפשר לבחור <a href="/product-page/מצע-טרריום-קלאסי-3-ליטר">תערובת מוכנה על בסיס כבול</a> או לערבב מצע עם פרלייט לאוורור. אם אתם מעדיפים גרגרים, אפשר לשקול מצע ייעודי כמו Jungle Soil לפי הצמחים. <a href="/blog/terrarium-substrate-layers">איך מסדרים שכבות מצע בטרריום</a></p>
+            <h3>לפלודריום עם מפל</h3>
+            <p>באזור השתילה בגדה אפשר לפרוס <a href="/product-page/dooa-jungle-base">Jungle Base</a> כשכבה תחתונה ולשתול ב־<a href="/product-page/untitled-oct11_20-19-38">DOOA Jungle Soil</a> מעליה. את הזרם מכוונים בחזרה לבריכה כדי שהמצע יישאר בגדה. <a href="/blog/paludarium-substrate-guide">איך בונים מצע לפלודריום עם מים זורמים</a></p>
+          </section>
+        )}
         {copy === terrariumPlants && (
           <section className={styles.buyingGuide} aria-labelledby="terrarium-plant-guide">
             <h2 id="terrarium-plant-guide">איך בוחרים צמחים לטרריום?</h2>

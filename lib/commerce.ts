@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import catalogJson from '../data/catalog.json';
-import { easyTerrariumGuide, paludariumGuide, previewArticles, terrariumGuide } from '../data/articles';
+import { editorialGuides, previewArticles } from '../data/articles';
 import type { BlogArticle, Cart, Collection, Money, Product, ProductImage, ProductVariant, ShopPolicy } from './types';
 
 type Catalog = { products: Product[]; collections: Collection[] };
@@ -308,16 +308,14 @@ export async function getBlogArticles(): Promise<BlogArticle[]> {
     const data = await shopifyFetch<{ articles: { nodes: any[] } }>(`query Articles { articles(first: 40, sortKey: PUBLISHED_AT, reverse: true) { nodes { ${articleFields} } } }`);
     if (!data.articles.nodes.length) return previewArticles;
     const articles = data.articles.nodes.map(mapArticle);
-    const localGuides = [paludariumGuide, easyTerrariumGuide, terrariumGuide];
-    return [...localGuides, ...articles.filter((article) => !localGuides.some((guide) => guide.handle === article.handle))];
+    return [...editorialGuides, ...articles.filter((article) => !editorialGuides.some((guide) => guide.handle === article.handle))];
   } catch { return previewArticles; }
 }
 
 export async function getBlogArticle(handle: string): Promise<BlogArticle | undefined> {
   const decoded = decodeURIComponent(handle);
-  if (decoded === easyTerrariumGuide.handle) return easyTerrariumGuide;
-  if (decoded === paludariumGuide.handle) return paludariumGuide;
-  if (decoded === terrariumGuide.handle) return terrariumGuide;
+  const guide = editorialGuides.find((article) => article.handle === decoded);
+  if (guide) return guide;
   if (!shopifyIsConfigured()) return previewArticles.find((article) => article.handle === decoded);
   try {
     const data = await shopifyFetch<{ blogs: { nodes: { articleByHandle?: any }[] } }>(`query Article($handle: String!) { blogs(first: 20) { nodes { articleByHandle(handle: $handle) { ${articleFields} } } } }`, { handle: decoded });
