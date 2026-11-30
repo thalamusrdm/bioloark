@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { ProjectGallery } from '../../components/project-gallery';
+import { ContactForm } from '../../components/contact-form';
 
 export const metadata: Metadata = {
-  title: 'פרויקטים נבחרים | Bioloark',
-  description: 'טרריומים בעבודת יד ומערכות ירוקות בהתאמה אישית, שעוצבו כדי להעניק שקט ונוכחות לחלל שלכם.',
+  title: 'תכנון והקמה של פלודריומים ומערכות צמחייה | Bioloark',
+  description: 'פלודריומים עם מפל, טרריומים ומערכות צמחייה בהתאמה אישית. ראו פרויקטים של Bioloark וצרו קשר לתכנון והקמה.',
   alternates: { canonical: '/project-showcase' },
 };
 
@@ -23,5 +24,26 @@ const images = [
 ];
 
 export default function ProjectsPage() {
-  return <main className="internal-page projects-page"><section className="projects-hero"><div><p className="eyebrow">SELECTED WORKS · 2015—2026</p><h1>פרויקטים<br />נבחרים</h1></div><p>טרריומים בעבודת יד ומערכות ירוקות בהתאמה אישית, שעוצבו כדי להעניק שקט ונוכחות לחלל שלכם.</p></section><ProjectGallery images={images} /></main>;
+  return (
+    <main className="internal-page projects-page">
+      <section className="projects-hero">
+        <div>
+          <h1>תכנון והקמה<br />של מערכות צמחייה</h1>
+          <a className="outline-button" href="#paludarium-contact">דברו איתנו על פלודריום</a>
+        </div>
+        <p>פלודריומים עם מפל, טרריומים בעבודת יד ומערכות צמחייה בהתאמה לחלל. ראו פרויקטים ובואו נדבר על מה שתרצו להקים.</p>
+      </section>
+      <section id="paludarium-contact" className="contact-band" aria-labelledby="paludarium-contact-title">
+        <div>
+          <h2 id="paludarium-contact-title">תכנון והקמת פלודריום</h2>
+          <p>ספרו לנו איפה הפלודריום יעמוד, כמה מקום יש לכם ואם תרצו מפל. נוכל לדבר על מבנה הכלי, אזור המים והגישה לתחזוקה.</p>
+          <div className="contact-actions">
+            <ContactForm triggerLabel="צרו קשר לתכנון פלודריום" />
+            <a className="whatsapp-contact-button" href="https://wa.me/972522233640">שיחה ב־WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <ProjectGallery images={images} />
+    </main>
+  );
 }
