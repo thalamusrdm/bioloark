@@ -17,9 +17,38 @@ const glassTerrariums = {
   description: 'כלי זכוכית לבניית טרריום בבית, כולל דגמים עם תאורה מובנית וגופי תאורה נפרדים. השוו בין צורת הכלי, המידות והציוד שכלול בדגם.',
 };
 
+const terrariumPlants = {
+  handle: 'rare-plants',
+  title: 'צמחים לטרריום',
+  description: 'צמחים לטרריום לקנייה ב־Bioloark. בחרו מוס חי וספגנום, פיקוס זוחל, שרכים, ביגוניות וסחלבי תכשיט. יש גם מבחר צמחים טורפים לגידול בתנאים המתאימים להם.',
+};
+
+const terrariumMoss = {
+  handle: 'מוס',
+  title: 'מוס חי לטרריום וספגנום',
+  description: 'מוס וטחב חי לטרריום ב־Bioloark, כולל כרית מוס חיה וספגנום חי. בדקו בתיאור כל מוצר אם הוא נמכר חי או מיובש ולמה הוא מתאים.',
+};
+
 const categoryCopy = new Map([
   [readyTerrariums.handle, readyTerrariums],
   [glassTerrariums.handle, glassTerrariums],
+  [terrariumPlants.handle, terrariumPlants],
+  [terrariumMoss.handle, terrariumMoss],
+]);
+
+const plantCategoryImages = new Map([
+  [terrariumPlants.handle, {
+    url: '/images/terrarium-plants-moss.webp',
+    alt: 'מוס ירוק וענפים משני צדי טרריום זכוכית גלילי, מעל שכבות המצע',
+    width: 768,
+    height: 1280,
+  }],
+  [terrariumMoss.handle, {
+    url: '/images/terrarium-live-moss-cushion.webp',
+    alt: 'כרית מוס ירוקה עם טיפות מים בכף יד',
+    width: 1024,
+    height: 1024,
+  }],
 ]);
 
 const categoryFilters: Record<string, { title: string; href: string }[]> = {
@@ -34,7 +63,7 @@ const categoryFilters: Record<string, { title: string; href: string }[]> = {
     { title: 'כלי זכוכית ותאורה', href: '/category/טרריומים-כלי-זכוכית-ותאורה-1' },
   ],
   'rare-plants': [
-    { title: 'מוס', href: '/category/מוס' },
+    { title: 'מוס חי וספגנום', href: '/category/מוס' },
     { title: 'שרכים', href: '/category/שרכים' },
     { title: 'ביגוניות וסחלבים', href: '/category/ביגוניות-וסחלבים' },
     { title: 'מטפסים ומתפשטים', href: '/category/מטפסים' },
@@ -56,10 +85,12 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const { collection } = await getCollection(handle);
   if (!collection) return {};
   const copy = categoryCopy.get(collection.handle);
+  const image = plantCategoryImages.get(collection.handle);
   return {
     title: `${copy?.title ?? collection.title} | Bioloark`,
     description: copy?.description || collection.description || `קולקציית ${collection.title} של Bioloark`,
     alternates: { canonical: `/category/${collection.handle}` },
+    ...(image && { openGraph: { images: [image] } }),
   };
 }
 
@@ -67,19 +98,56 @@ export default async function CategoryPage({ params }: { params: Promise<{ handl
   const { handle } = await params; const { collection, products } = await getCollection(handle); if (!collection) notFound();
   const filters = categoryFilters[decodeURIComponent(handle)] || [];
   const copy = categoryCopy.get(collection.handle);
+  const image = plantCategoryImages.get(collection.handle);
   const title = copy?.title ?? collection.title;
 
   return (
     <main className="internal-page">
-      <section className={`collection-hero${copy ? ` ${styles.readyHero}` : ''}`}>
-        <p className="eyebrow">BIOLOARK COLLECTION</p>
-        <h1>{title}</h1>
-        <p>{copy?.description || collection.description || 'פריטים שנבחרו בקפידה ליצירת עולמות בוטניים חיים.'}</p>
+      <section className={`collection-hero${copy ? ` ${styles.readyHero}` : ''}${image ? ` ${styles.plantHero}` : ''}`}>
+        {image ? (
+          <>
+            <div>
+              <h1>{title}</h1>
+              <p>{copy?.description}</p>
+              {copy === terrariumPlants && <a href="/category/מוס">למוס ולטחב חי</a>}
+            </div>
+            <img src={image.url} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
+          </>
+        ) : (
+          <>
+            <p className="eyebrow">BIOLOARK COLLECTION</p>
+            <h1>{title}</h1>
+            <p>{copy?.description || collection.description || 'פריטים שנבחרו בקפידה ליצירת עולמות בוטניים חיים.'}</p>
+          </>
+        )}
       </section>
       <section className="collection-body">
         {filters.length > 0 && <CategoryFilter filters={filters} currentHandle={decodeURIComponent(handle)} />}
         <div className="breadcrumbs"><a href="/">בית</a><span>/</span><span>{title}</span></div>
         <CollectionBrowser products={products} />
+        {copy === terrariumPlants && (
+          <section className={styles.buyingGuide} aria-labelledby="terrarium-plant-guide">
+            <h2 id="terrarium-plant-guide">איך בוחרים צמחים לטרריום?</h2>
+            <h3>מוס חי לטרריום</h3>
+            <p>כשבונים נוף, אפשר להתחיל מהמוס. כרית מוס חיה מוסיפה גובה מקומי בין האבנים, וספגנום חי מתאים למי שמחפש טחב חי למקום לח. אם המטרה היא רכיב למצע, בדקו אם המוצר הוא ספגנום מיובש. <a href="/category/מוס">לכל המוסים והספגנום</a>.</p>
+            <h3>צמחים קטנים, מטפסים וסחלבי תכשיט</h3>
+            <p><a href="/product-page/פיקוס-פומילה-מינימה-ficus-pumila-minima">פיקוס פומילה ‘מינימה’</a> מתאים למי שמחפש צמח קטן שיכול לטפס לצד גזע. ביגוניות וסחלבי תכשיט כמו מקודס ולודיסיה מוסיפים עניין דרך העלווה. בחרו לפי גודל הכלי ותנאי האור והלחות. <a href="/category/מטפסים">לצמחים מטפסים</a> · <a href="/category/ביגוניות-וסחלבים">לביגוניות ולסחלבים</a> · <a href="/category/שרכים">לשרכים</a>.</p>
+            <h3>צמחים טורפים</h3>
+            <p>לדיונאה, לכדנית ולשופרית יש דרישות שונות. לפני שמשלבים אותם בטרריום סגור, בדקו את דרישות האור, המים והמצע של המין שבחרתם. <a href="/category/צמחים-טורפים">לצמחים הטורפים בקטלוג</a> · <a href="/blog/carnivorous-plants-care">למדריך הטיפול</a>.</p>
+            <figure className={styles.plantPhoto}>
+              <img src="/images/terrarium-carnivorous-planting.webp" alt="טרריום זכוכית מואר עם צמחים טורפים ומוס ירוק סביבם" width={1195} height={896} loading="lazy" />
+            </figure>
+            <p>בונים את הכלי הראשון שלכם? <a href="/blog/terrarium-guide">מדריך הטרריום למתחילים</a> יעזור לכם להתאים את הכלי, המצע והתאורה לצמחים.</p>
+          </section>
+        )}
+        {copy === terrariumMoss && (
+          <section className={styles.buyingGuide} aria-labelledby="terrarium-moss-guide">
+            <h2 id="terrarium-moss-guide">איזה מוס מתאים לטרריום?</h2>
+            <p>אם חיפשתם טחב חי לטרריום, כאן תמצאו את מה שאנחנו קוראים לו גם מוס חי.</p>
+            <p><a href="/product-page/cushion-moss-terrarium">כרית מוס חיה</a> יוצרת גושים קטנים שאפשר לשלב בין סלעים וגזעים. <a href="/product-page/ספגנום-מוס-חי-new-zealand-sphagnum">ספגנום חי</a> הוא טחב אחר, שמתאים לאזורים לחים לפי הוראות הגידול שלו. ספגנום מיובש משמש בעיקר כרכיב שמחזיק לחות במצע. בדקו את סוג המוצר לפני הבחירה.</p>
+            <p>מחפשים מה לשתול ליד המוס? <a href="/category/rare-plants">לכל הצמחים לטרריום</a>.</p>
+          </section>
+        )}
         {copy === readyTerrariums && (
           <section className={styles.buyingGuide} aria-labelledby="terrarium-buying-guide">
             <h2 id="terrarium-buying-guide">איך בוחרים טרריום מוכן?</h2>
