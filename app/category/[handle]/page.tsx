@@ -25,7 +25,7 @@ const terrariumPlants = {
 
 const terrariumMoss = {
   handle: 'מוס',
-  title: 'מוס חי לטרריום וספגנום',
+  title: 'מוס חי לטרריום',
   description: 'מוס וטחב חי לטרריום במשלוח לכל הארץ או באיסוף בתל אביב, כולל כריות מוס וספגנום חי. בדקו בתיאור המוצר אם הוא חי או מיובש ולמה הוא מתאים.',
 };
 
@@ -43,7 +43,7 @@ const categoryCopy = new Map([
   [terrariumSubstrates.handle, terrariumSubstrates],
 ]);
 
-const plantCategoryImages = new Map([
+const categoryShareImages = new Map([
   [terrariumPlants.handle, {
     url: '/images/terrarium-plants-moss.webp',
     alt: 'מוס ירוק וענפים משני צדי טרריום זכוכית גלילי, מעל שכבות המצע',
@@ -92,12 +92,12 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
   const { collection } = await getCollection(handle);
   if (!collection) return {};
   const copy = categoryCopy.get(collection.handle);
-  const image = plantCategoryImages.get(collection.handle);
+  const shareImage = categoryShareImages.get(collection.handle);
   return {
     title: `${copy?.title ?? collection.title} | Bioloark`,
     description: copy?.description || collection.description || `קולקציית ${collection.title} של Bioloark`,
     alternates: { canonical: `/category/${collection.handle}` },
-    ...(image && { openGraph: { images: [image] } }),
+    ...(shareImage && { openGraph: { images: [shareImage] } }),
   };
 }
 
@@ -105,28 +105,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ handl
   const { handle } = await params; const { collection, products } = await getCollection(handle); if (!collection) notFound();
   const filters = categoryFilters[decodeURIComponent(handle)] || [];
   const copy = categoryCopy.get(collection.handle);
-  const image = plantCategoryImages.get(collection.handle);
   const title = copy?.title ?? collection.title;
 
   return (
     <main className="internal-page">
-      <section className={`collection-hero${copy ? ` ${styles.readyHero}` : ''}${image ? ` ${styles.plantHero}` : ''}`}>
-        {image ? (
-          <>
-            <div>
-              <h1>{title}</h1>
-              <p>{copy?.description}</p>
-              {copy === terrariumPlants && <a href="/category/מוס">למוס ולטחב חי</a>}
-            </div>
-            <img src={image.url} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
-          </>
-        ) : (
-          <>
-            <p className="eyebrow">BIOLOARK COLLECTION</p>
-            <h1>{title}</h1>
-            <p>{copy?.description || collection.description || 'פריטים שנבחרו בקפידה ליצירת עולמות בוטניים חיים.'}</p>
-          </>
-        )}
+      <section className={`collection-hero${copy ? ` ${styles.readyHero}` : ''}`}>
+        <p className="eyebrow">BIOLOARK COLLECTION</p>
+        <h1>{title}</h1>
+        <p>
+          {copy?.description || collection.description || 'פריטים שנבחרו בקפידה ליצירת עולמות בוטניים חיים.'}
+          {copy === terrariumPlants && <><br /><a className={styles.heroLink} href="/category/מוס">למוס ולטחב חי</a></>}
+        </p>
       </section>
       <section className="collection-body">
         {filters.length > 0 && <CategoryFilter filters={filters} currentHandle={decodeURIComponent(handle)} />}

@@ -4,6 +4,11 @@
   line-height: 1.08;
 }
 
+.heroLink {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .buyingGuide {
   max-width: 46rem;
   margin-block: clamp(2.5rem, 7vw, 5rem);
@@ -24,32 +29,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.plantHero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-  align-items: center;
-  gap: clamp(1.25rem, 5vw, 4rem);
-}
-
-.plantHero p {
-  max-width: 36rem;
-  line-height: 1.8;
-}
-
-.plantHero a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.plantHero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 24rem;
-  object-fit: contain;
-  border-radius: 0.75rem;
-}
-
 .plantPhoto {
   margin: 1.5rem 0;
 }
@@ -59,14 +38,4 @@
   width: 100%;
   height: auto;
   border-radius: 0.75rem;
-}
-
-@media (max-width: 680px) {
-  .plantHero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .plantHero img {
-    max-height: 16rem;
-  }
 }
