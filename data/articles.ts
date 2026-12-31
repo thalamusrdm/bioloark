@@ -122,7 +122,7 @@ export const paludariumGuide: BlogArticle = {
 <h2>איפה מתחילים?</h2>
 <p>לפני שמניחים את הסלע הראשון, סמנו על הדופן איפה יהיה קו המים ואיפה תתחיל הגדה. כבר בשלב הזה אפשר לראות כמה מקום נשאר לצמחים, איפה אפשר לשים משאבה ואיך תגיעו אליה בהמשך. אם מה שמעניין אתכם הוא השילוב של מים וצמחייה, אפשר להתחיל מפלודריום לצמחים בלבד. <a href="/project-showcase">דוגמאות למערכות עם מפל וצמחייה בגלריית Bioloark</a></p>
 <p>מתכננים את אזור השתילה? ב<a href="/blog/paludarium-substrate-guide">מדריך המצע לפלודריום</a> אני מסביר מה לשים בגדה ומה להשאיר בתחתית הבריכה.</p>
-<p>רוצים לבנות אחד בעצמכם בהדרכה? ב<a href="/workshops#paludarium-course">קורס פלודריום למתקדמים</a> בונים פלודריום אישי עם מפל בשלושה ימים.</p>`,
+<p>רוצים לבנות אחד בעצמכם בהדרכה? ב<a href="/paludarium-course">קורס פלודריום למתקדמים</a> בונים פלודריום אישי עם מפל בשלושה ימים.</p>`,
 };
 
 export const paludariumSubstrateGuide: BlogArticle = {
@@ -148,7 +148,8 @@ export const paludariumSubstrateGuide: BlogArticle = {
 </ol>
 <h2>מה שמים בתחתית הבריכה?</h2>
 <p>בפלודריום שבניתי בחרתי בחול לבריכה. אם רוצים לשתול גם בתוך המים, בוחרים את המצע לאזור הזה לפי צמחי המים והמערכת. אם מתכננים להכניס בעלי חיים, בודקים שהחומרים ותנאי המים מתאימים למין עוד בשלב התכנון. <a href="/blog/paludarium-guide">מדריך הפלודריום של Bioloark</a></p>
-<p>לבניית גדה שתולה אפשר לשלב <a href="/product-page/untitled-oct11_20-19-38">DOOA Jungle Soil</a> עם <a href="/product-page/dooa-jungle-base">DOOA Jungle Base</a>. <a href="/category/מצע-אדמה-ופחם">לכל המצעים לטרריום ולפלודריום</a></p>`,
+<p>לבניית גדה שתולה אפשר לשלב <a href="/product-page/untitled-oct11_20-19-38">DOOA Jungle Soil</a> עם <a href="/product-page/dooa-jungle-base">DOOA Jungle Base</a>. <a href="/category/מצע-אדמה-ופחם">לכל המצעים לטרריום ולפלודריום</a></p>
+<p>רוצים לתרגל בניית גדה, התקנת מפל ושתילה? ב<a href="/paludarium-course">קורס פלודריום למתקדמים בתל אביב</a> בונים מערכת אישית עם מים זורמים, מהמצע ועד לתחזוקה.</p>`,
 };
 
 export const terrariumSubstrateGuide: BlogArticle = {
