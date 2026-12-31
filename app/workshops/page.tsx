@@ -1,8 +1,10 @@
 import { ContactForm } from '../../components/contact-form';
 import styles from './workshops.module.css';
 
-const title = 'סדנת טרריום לחברות וקורס פלודריום | Bioloark';
-const description = 'סדנת הכנת טרריום ליום גיבוש, אצלכם בכל הארץ, לקבוצות של 10 ומעלה. קורס פלודריום למתקדמים בן 3 ימים, ל־5 משתתפים, עם בניית מפל ופלודריום אישי.';
+const title = 'סדנת טרריום לחברות ויום גיבוש | Bioloark';
+const description = 'סדנת טרריום ליום גיבוש לחברות וארגונים, אצלכם בכל הארץ ועם כל הציוד, לקבוצות של לפחות 10 אנשים. בתל אביב מתקיים קורס פלודריום למתקדמים עם הרשמה באתר.';
+
+const courseRegistrationPath = `/product-page/${encodeURIComponent('קורס-פלודריום')}`;
 
 export const metadata = {
   title,
@@ -17,15 +19,15 @@ export default function WorkshopsPage() {
       <header className={styles.heading}>
         <h1>סדנאות טרריום ופלודריום</h1>
         <p className={styles.intro}>
-          <a href="#workshop-booking">סדנת טרריום לחברות וארגונים</a> מגיעה אליכם עם כל הציוד. ב<a href="#paludarium-course">קורס פלודריום למתקדמים</a> בונים פלודריום אישי עם מפל מים בשלושה ימים.
+          <a href="#workshop-booking">סדנת טרריום לחברות וארגונים</a> מגיעה אליכם עם כל הציוד. ב<a href="#paludarium-course">קורס פלודריום למתקדמים</a> בתל אביב בונים פלודריום אישי עם מפל מים בשלושה ימים.
         </p>
       </header>
       <div className={styles.offers}>
         <section id="workshop-booking" className={styles.offer} aria-labelledby="terrarium-workshop-title">
           <img className={styles.cover} src="/images/workshop-team-building.webp" alt="משתתפים בונים טרריומים סביב שולחן בסדנת Bioloark" width={960} height={1280} fetchPriority="high" />
           <div className={styles.details}>
-            <h2 id="terrarium-workshop-title">סדנת טרריום עד אליכם</h2>
-            <p><strong>לחברות וארגונים · לפחות ל־10 אנשים</strong></p>
+            <h2 id="terrarium-workshop-title">סדנת טרריום לחברות עד אליכם</h2>
+            <p><strong>יום גיבוש לחברות וארגונים · לפחות ל־10 אנשים</strong></p>
             <p>מארגנים יום גיבוש לצוות? אני מגיע למשרד או למקום שתבחרו בכל הארץ, עם כלי זכוכית, מצע, טחב, צמחים וכלי עבודה. אתם מארגנים מקום לקבוצה, ואני מדריך אתכם איך לבנות את שכבות המצע, לסדר את הצמחים ולשתול את הטרריום.</p>
             <div className={`${styles.photos} ${styles.processPhotos}`}>
               <img src="/images/workshop-planted-base.webp" alt="בסיס טרריום עם גזע, טחב וצמחים שנשתלו בסדנה" width={720} height={1280} loading="lazy" />
@@ -48,13 +50,19 @@ export default function WorkshopsPage() {
             <h2 id="paludarium-course-title">קורס פלודריום למתקדמים</h2>
             <p><strong>שלושה ימים · קורס ל־5 אנשים בלבד · פלודריום אישי לכל משתתף</strong></p>
             <p>זה קורס מעשי לבניית פלודריום עם מפל מים זורמים. בונים נוף מסלעים וגזעים, מתקינים משאבה שמחזירה מים מהבריכה אל ראש המפל, ושותלים מסביב. בסוף הקורס כל משתתף לוקח הביתה את הפלודריום שבנה.</p>
+            <div className={styles.actions}>
+              <a className={styles.cta} href={courseRegistrationPath} aria-label="להרשמה לקורס פלודריום">להרשמה</a>
+              <a href="/paludarium-course">לתוכנית המלאה של קורס הפלודריום</a>
+            </div>
+            <p>בעמוד ההרשמה אפשר לבחור תשלום מלא או שריון מקום.</p>
             <ol className={styles.courseDays}>
               <li><h3>יום 1 — מצע וצמחים</h3><p>מכירים את מבנה הפלודריום, מרכיבים שכבות מצע ומתאימים את המצע לצמחים ולתנאי הגידול.</p></li>
               <li><h3>יום 2 — סלעים ומפל</h3><p>מדביקים סלעים, משלבים גזעים וטחב, בונים את מסלול המים ומתקינים משאבה.</p></li>
               <li><h3>יום 3 — שתילה ותחזוקה</h3><p>שותלים, מוסיפים מים ומכירים ספרינגטיילס. מדברים על איכות המים, תחזוקה ותנאי הגידול של סרטני ערפד.</p></li>
             </ol>
-            <p>פנו אליי לבירור מועד המחזור הקרוב.</p>
-            <a className={styles.cta} href={`https://wa.me/972522233640?text=${encodeURIComponent('שלום, אשמח לקבל פרטים על קורס פלודריום למתקדמים בשלושה ימים.')}`}>לבירור מועד הקורס ב־WhatsApp</a>
+            <div className={styles.actions}>
+              <a href={`https://wa.me/972522233640?text=${encodeURIComponent('שלום, אשמח לקבל פרטים על קורס פלודריום למתקדמים בשלושה ימים.')}`}>לשאלות על הקורס ב־WhatsApp</a>
+            </div>
           </div>
         </section>
       </div>
