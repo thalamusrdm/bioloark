@@ -41,7 +41,12 @@ export default async function Home() {
 
     <section className="about-section" id="about"><div className="about-image"><img src="/images/about-waterfall-v2.webp" alt="מערכת צמחייה חיה עם מפל מים, סלעים, מוס וגזעי עץ" loading="lazy" data-scroll-media data-scroll-speed="9" /></div><div className="about-copy" data-reveal><p className="eyebrow dark">קצת עלינו</p><h2>ביולוארק זה שילוב של טבע ועיצוב</h2><p className="about-lead">אנחנו מתמחים ביצירת טרריומים מעוצבים, מערכות צמחייה מתקדמות וקירות ירוקים, המכניסים שלווה, יוקרה וירוק חי אל בתים, משרדים ומלונות.</p><p>כל פרויקט אצלנו מתוכנן בקפדנות – מאפיון החלל, בחירת הצמחים המתאימים ועד תחזוקה קלה לאורך זמן. המטרה שלנו היא ליצור עבורכם פינה ירוקה ייחודית, מותאמת אישית, שנראית כמו יצירת אמנות חיה ונשארת יפה לאורך שנים.</p></div></section>
 
-    <section className="testimonials-section"><div className="section-heading light" data-reveal><div><p className="eyebrow">LIVING TESTIMONIALS</p><h2>מה אומרים עלינו</h2></div><span className="quote-mark">״</span></div><div className="testimonial-grid">{testimonials.map(([quote, author]) => <blockquote key={author} data-reveal><p>{quote}</p><cite>{author}</cite></blockquote>)}</div></section>
+    <section className="testimonials-section"><div className="section-heading light" data-reveal><div><p className="eyebrow">LIVING TESTIMONIALS</p><h2>מה אומרים עלינו</h2></div><span className="quote-mark">״</span></div><div className="testimonial-grid">{testimonials.map(([quote, author]) => <blockquote key={author} data-reveal><p>{quote}</p><cite>{author}</cite></blockquote>)}</div>
+      <nav className="contact-actions" aria-label="סדנאות וקורסים">
+        <a className="outline-button" href="/workshops#workshop-booking">סדנת טרריום ליום גיבוש</a>
+        <a className="outline-button" href="/paludarium-course">קורס פלודריום למתקדמים</a>
+      </nav>
+    </section>
 
     <section className="contact-band"><div data-reveal><p className="eyebrow dark">LET&apos;S CREATE SOMETHING LIVING</p><h2>תנו לנו לבנות לכם פינה חיה וירוקה</h2><p>זמינים לייעוץ ותכנון מערכות צמחייה מתקדמות לבתי מלון, משרדים וחללי יוקרה.</p><div className="contact-actions"><ContactForm /><a className="whatsapp-contact-button" href="https://wa.me/972522233640" target="_blank" rel="noreferrer" aria-label="פתיחת שיחת WhatsApp עם חנות Bioloark"><span aria-hidden="true">↗</span>דברו איתנו ב־WhatsApp</a></div><small>ביולוארק — מאפו 13, מרכז תל אביב, ישראל</small></div></section>
   </main>;
