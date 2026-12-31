@@ -254,6 +254,26 @@ export const nitrogenCycleGuide: BlogArticle = {
 
 <h2>מחזור החנקן באקווריום, מאמוניה לניטריט ולניטראט</h2>
 <p>דגים מפרישים אמוניה, בעיקר דרך הזימים. גם מזון שלא נאכל וחומר אורגני שמתפרק יכולים להוסיף אמוניה למים. במים היא נמצאת בשתי צורות, אמוניה חופשית (NH₃) ואמוניום (NH₄⁺). ככל שה־pH והטמפרטורה עולים, חלקה של האמוניה החופשית, הרעילה יותר לדגים, גדל. <a href="https://ask.ifas.ufl.edu/publication/fa031">אוניברסיטת פלורידה על אמוניה במערכות מים</a></p>
+<figure aria-labelledby="nitrogen-cycle-caption" style="max-width:36rem;margin:1.5rem auto;padding:clamp(.8rem,3vw,1.5rem);border:1px solid #cedbce;border-radius:1rem;background:#edf1eb;color:#14352a;text-align:center;line-height:1.5;box-sizing:border-box">
+  <figcaption id="nitrogen-cycle-caption" style="margin-bottom:.9rem;font-size:1.2rem;font-weight:700">מחזור החנקן באקווריום</figcaption>
+  <ol role="list" style="display:grid;gap:.4rem;margin:0;padding:0;list-style:none">
+    <li style="margin:0;padding:0">
+      <div style="padding:.6rem .8rem;border:1px solid #c9d6c9;border-radius:.65rem;background:#fff"><strong>אמוניה ואמוניום <bdi dir="ltr">(NH₃ / NH₄⁺)</bdi></strong><br /><span style="font-size:.875rem;line-height:1.45;color:#30443b">מהפרשות הדגים ומפירוק שאריות</span></div>
+    </li>
+    <li style="margin:0;padding:0">
+      <div style="font-size:.875rem;line-height:1.45;color:#30443b;padding:.15rem .25rem">מיקרואורגניזמים על המדיה בפילטר מחמצנים לניטריט<span aria-hidden="true" style="display:block;color:#31634e;font-weight:700">↓</span></div>
+      <div style="padding:.6rem .8rem;border:1px solid #c9d6c9;border-radius:.65rem;background:#fff"><strong>ניטריט <bdi dir="ltr">(NO₂⁻)</bdi></strong></div>
+    </li>
+    <li style="margin:0;padding:0">
+      <div style="font-size:.875rem;line-height:1.45;color:#30443b;padding:.15rem .25rem">מיקרואורגניזמים בפילטר ממשיכים את החמצון לניטראט<span aria-hidden="true" style="display:block;color:#31634e;font-weight:700">↓</span></div>
+      <div style="padding:.6rem .8rem;border:1px solid #c9d6c9;border-radius:.65rem;background:#fff"><strong>ניטראט <bdi dir="ltr">(NO₃⁻)</bdi></strong></div>
+    </li>
+    <li style="margin:0;padding:0">
+      <span aria-hidden="true" style="display:block;color:#31634e;font-weight:700">↓</span>
+      <div style="padding:.6rem .8rem;border:1px solid #c9d6c9;border-radius:.65rem;background:#fff;background:#dce9db"><strong>הצמחים קולטים חנקן</strong><br /><span style="font-size:.875rem;line-height:1.45;color:#30443b">קולטים ניטראט ויכולים לקלוט גם אמוניום ישירות</span></div>
+    </li>
+  </ol>
+</figure>
 <ol>
 <li><strong>אמוניה ואמוניום עוברים חמצון לניטריט (NO₂⁻).</strong> השלב הזה מתרחש בעזרת מיקרואורגניזמים ומשתמש בחמצן. ניטריט עלול להזיק לדגים כשהוא מצטבר.</li>
 <li><strong>ניטריט עובר חמצון לניטראט (NO₃⁻).</strong> שני שלבי החמצון נקראים ניטריפיקציה. ניטראט בדרך כלל פחות רעיל לדגים מאמוניה ומניטריט, ועדיין כדאי לעקוב אחריו כי הוא יכול להצטבר.</li>
